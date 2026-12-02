@@ -3,7 +3,6 @@ package software.ulpgc.katas.infrastructure.adapters;
 import io.javalin.config.RoutesConfig;
 import io.javalin.http.Context;
 import io.javalin.http.HttpStatus;
-import org.jetbrains.annotations.NotNull;
 import software.ulpgc.katas.architecture.dtos.BookRequest;
 import software.ulpgc.katas.architecture.ports.in.BookService;
 import static software.ulpgc.katas.infrastructure.adapters.JsonHttp.*;
