@@ -2,6 +2,9 @@ package software.ulpgc.katas.architecture.domain;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import software.ulpgc.katas.architecture.dtos.BookRequest;
+import software.ulpgc.katas.architecture.model.Book;
+import software.ulpgc.katas.architecture.ports.out.BookRepository;
 
 import java.time.Year;
 import java.util.*;

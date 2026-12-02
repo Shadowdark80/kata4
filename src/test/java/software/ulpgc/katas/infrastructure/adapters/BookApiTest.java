@@ -44,7 +44,7 @@ class BookApiTest {
 
     @Test
     void get_books_filtered_by_author_query_param() throws Exception {
-        HttpResponse<String> response = send("GET", "/libros?autor=cervantes", null);
+        HttpResponse<String> response = send("GET", "/libros?author=cervantes", null);
         JsonArray books = gson.fromJson(response.body(), JsonArray.class);
         assertEquals(1, books.size());
         assertEquals("Don Quijote de la Mancha", books.get(0).getAsJsonObject().get("title").getAsString());
@@ -63,7 +63,7 @@ class BookApiTest {
         HttpResponse<String> response = send("GET", "/libros/99", null);
         assertEquals(404, response.statusCode());
         assertJson(response);
-        assertEquals("No existe ningún libro con id 99", object(response).get("message").getAsString());
+        assertEquals("Do not exists a book with this id: 99", object(response).get("message").getAsString());
     }
 
     @Test
@@ -93,7 +93,7 @@ class BookApiTest {
         HttpResponse<String> response = send("POST", "/libros", "{\"title\":\"\",\"author\":\"X\",\"year\":2000}");
         assertEquals(400, response.statusCode());
         assertJson(response);
-        assertEquals("El título es obligatorio", object(response).get("message").getAsString());
+        assertEquals("The title cannot be empty", object(response).get("message").getAsString());
         assertEquals(2, gson.fromJson(send("GET", "/libros", null).body(), JsonArray.class).size());
     }
 
@@ -103,7 +103,7 @@ class BookApiTest {
         assertEquals(400, send("POST", "/libros", "{\"title\":\"T\",\"author\":\"A\",\"year\":\"dos mil\"}").statusCode());
         HttpResponse<String> empty = send("POST", "/libros", "");
         assertEquals(400, empty.statusCode());
-        assertEquals("El cuerpo de la petición es obligatorio", object(empty).get("message").getAsString());
+        assertEquals("There must be a body for the request", object(empty).get("message").getAsString());
     }
 
     @Test
