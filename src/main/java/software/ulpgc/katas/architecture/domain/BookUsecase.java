@@ -20,7 +20,7 @@ public class BookUsecase implements BookService {
 
     @Override
     public List<Book> getBooks(String author) {
-        if (author == null || author.isBlank()) repository.findAll();
+        if (author == null || author.isBlank()) return repository.findAll();
         return repository.findAll().stream().filter(book -> book.isWrittenBy(author)).toList();
     }
 
