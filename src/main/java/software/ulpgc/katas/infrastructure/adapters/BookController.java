@@ -20,7 +20,7 @@ public class BookController {
         routes.get("/libros/{id}", ctx -> send(ctx, HttpStatus.OK, service.getBook(id(ctx))));
         routes.post("/libros", ctx -> send(ctx, HttpStatus.CREATED, service.createBook(book(ctx))));
         routes.put("/libros/{id}", ctx -> send(ctx, HttpStatus.OK, service.updateBook(id(ctx), book(ctx))));
-        routes.delete("/libros", this::delete);
+        routes.delete("/libros/{id}", this::delete);
     }
 
     private void delete(Context ctx) {
