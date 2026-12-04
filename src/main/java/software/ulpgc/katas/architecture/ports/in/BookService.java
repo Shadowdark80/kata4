@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface BookService {
     List<Book> getBooks(String author);
-    Optional<Book> getBook(int id);
+    Book getBook(int id);
     Book createBook(BookRequest request);
     Book updateBook(int id, BookRequest request);
     void deleteBook(int id);
