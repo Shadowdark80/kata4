@@ -4,7 +4,7 @@ import software.ulpgc.katas.architecture.model.Book;
 
 import java.util.List;
 
-public interface BookService {
+public interface BookRepository {
     List<Book> findAll();
     Book findById(int id);
     int nextId();
