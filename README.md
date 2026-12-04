@@ -29,7 +29,7 @@ The Javalin handler works as an **input adapter**. It reads the request data, de
 ```bash
 git clone https://github.com/Shadowdark80/kata4.git
 cd kata4
-mvn clean package      # compiles the project (and runs the tests, if any)
+mvn clean package      # compiles the project and runs the 17 tests
 mvn exec:java          # starts the server at http://localhost:8081
 ```
 
@@ -193,9 +193,9 @@ The kata was rebuilt from scratch **three times** with the same domain, the same
 
 ## 9. Verification
 
-**Automated tests** (`mvn test`), available in the `develop1` and `develop2` branches. 17 tests pass:
+**Automated tests** (`mvn test`), available in every branch (`develop1`, `develop2`, `develop3` and `master`). All 17 tests pass:
 
 - `BookUseCaseTest` (6 tests) tests the use case **without the server**, using a fake repository. It covers listing and filtering by author, getting a book, creating, validations including boundary years, updating and deleting, and not-found errors.
 - `BookApiTest` (11 tests) starts Javalin on a free port and sends real HTTP requests with `java.net.http.HttpClient`. It checks the status code, the `application/json` content type, the JSON body, the 400/404 errors, and that POST, PUT and DELETE really change the stored data.
 
-**Manual verification** of the final version (`master`): every route was called with `curl`, with one valid and at least one invalid request per operation. Section 6 shows the requests and the real responses. It also includes the checks that the creation, update and deletion were actually applied.
+**Manual verification** of the final version (`master`), in addition to the automated tests: every route was called with `curl`, with one valid and at least one invalid request per operation. Section 6 shows the requests and the real responses. It also includes the checks that the creation, update and deletion were actually applied.
