@@ -1,4 +1,4 @@
-package software.ulpgc.katas.architecture.ports.in;
+package software.ulpgc.katas.architecture.ports.out;
 
 import software.ulpgc.katas.architecture.model.Book;
 
